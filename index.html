@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防災協作中心 · 災時操作手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #ddd8ce;
+    --border2: #c8c2b6;
+    --accent: #c0392b;
+    --accent-light: #fdf0ef;
+    --accent2: #d35400;
+    --accent3: #1a6fa8;
+    --accent3-light: #eaf3fb;
+    --text: #2c2c2c;
+    --text-dim: #7a7168;
+    --text-bright: #1a1a1a;
+    --green: #27ae60;
+    --green-light: #eafaf1;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --gold: #b7860b;
+    --gold-light: #fdf8ec;
+    --purple: #6c3483;
+    --purple-light: #f5eef8;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-hover: 0 6px 24px rgba(0,0,0,0.13);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans TC', sans-serif; font-weight: 400; line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); border-bottom: 3px solid var(--accent); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 58px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .nav-logo { font-family: 'Noto Serif TC', serif; font-size: 0.92rem; font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
+  .nav-logo span { color: var(--text-dim); font-weight: 400; font-size: 0.78rem; }
+  .nav-links { display: flex; list-style: none; }
+  .nav-links li a { display: block; padding: 0 0.9rem; height: 58px; line-height: 58px; font-size: 0.82rem; color: var(--text-dim); text-decoration: none; transition: color 0.2s, background 0.2s; cursor: pointer; font-weight: 500; }
+  .nav-links li a:hover { color: var(--accent); background: var(--accent-light); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; padding: 80px 2rem 4rem; overflow: hidden; background: linear-gradient(160deg, #fff8f6 0%, #f5f3ee 50%, #eff4fa 100%); }
+  .hero-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(192,57,43,0.07) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(26,111,168,0.07) 0%, transparent 50%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(192,57,43,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(192,57,43,0.04) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.2rem; background: var(--accent-light); border: 1px solid rgba(192,57,43,0.3); color: var(--accent); font-size: 0.78rem; letter-spacing: 0.08em; margin-bottom: 1.8rem; position: relative; font-weight: 500; }
+  .hero h1 { font-family: 'Noto Serif TC', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--text-bright); line-height: 1.25; margin-bottom: 1rem; position: relative; }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub { font-size: 0.95rem; color: var(--text-dim); max-width: 540px; margin: 0 auto 2.5rem; position: relative; line-height: 1.8; }
+  .hero-stats { display: flex; margin-bottom: 2.5rem; position: relative; border: 1px solid var(--border); background: white; box-shadow: var(--shadow); }
+  .stat { text-align: center; padding: 1.2rem 2rem; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Noto Serif TC', serif; font-size: 2rem; font-weight: 900; color: var(--accent); display: block; }
+  .stat-label { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem; display: block; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+
+  .btn { padding: 0.75rem 2rem; font-size: 0.875rem; font-family: 'Noto Sans TC', sans-serif; font-weight: 500; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; display: inline-block; letter-spacing: 0.04em; }
+  .btn-primary { background: var(--accent); color: white; box-shadow: 0 3px 10px rgba(192,57,43,0.25); }
+  .btn-primary:hover { background: #a93226; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(192,57,43,0.35); }
+  .btn-outline { background: white; color: var(--accent3); border: 1.5px solid var(--accent3); }
+  .btn-outline:hover { background: var(--accent3-light); transform: translateY(-2px); }
+
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 2.5rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .section-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.15em; background: var(--accent-light); border: 1px solid rgba(192,57,43,0.2); padding: 0.2rem 0.6rem; white-space: nowrap; }
+  .section-title { font-family: 'Noto Serif TC', serif; font-size: 1.7rem; font-weight: 700; color: var(--text-bright); }
+
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .overview-card { background: white; border: 1px solid var(--border); padding: 1.6rem; box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s; border-top: 4px solid; }
+  .overview-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+  .overview-card.red { border-top-color: var(--accent); }
+  .overview-card.blue { border-top-color: var(--accent3); }
+  .overview-card.orange { border-top-color: var(--accent2); }
+  .overview-card.crimson { border-top-color: #7b241c; }
+  .card-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+  .card-name { font-family: 'Noto Serif TC', serif; font-size: 1rem; color: var(--text-bright); font-weight: 700; margin-bottom: 0.6rem; }
+  .card-body { font-size: 0.85rem; color: var(--text); line-height: 1.8; }
+
+  .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .group-card { background: white; border: 1px solid var(--border); padding: 1.6rem; box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s; border-left: 5px solid; }
+  .group-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+  .group-card.plan { border-left-color: var(--gold); }
+  .group-card.ops { border-left-color: var(--accent3); }
+  .group-card.logistics { border-left-color: var(--green); }
+  .group-card.finance { border-left-color: var(--purple); }
+  .group-card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .group-card-name { font-family: 'Noto Serif TC', serif; font-size: 1.05rem; color: var(--text-bright); font-weight: 700; margin-bottom: 0.35rem; }
+  .group-card-personnel { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.75rem; }
+  .group-card-tasks { font-size: 0.83rem; color: var(--text); line-height: 1.75; }
+
+  .phase-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .phase-tab { padding: 0.7rem 1.4rem; background: white; border: 1.5px solid var(--border); color: var(--text-dim); font-family: 'Noto Sans TC', sans-serif; font-size: 0.83rem; cursor: pointer; transition: all 0.2s; font-weight: 500; box-shadow: var(--shadow); }
+  .phase-tab[data-phase="1"].active { background: var(--accent); color: white; border-color: var(--accent); }
+  .phase-tab[data-phase="2"].active { background: var(--accent3); color: white; border-color: var(--accent3); }
+  .phase-tab[data-phase="3"].active { background: var(--purple); color: white; border-color: var(--purple); }
+  .phase-tab:not(.active):hover { border-color: var(--border2); background: var(--surface2); }
+  .phase-content { display: none; }
+  .phase-content.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .timeline { position: relative; padding-left: 3rem; }
+  .timeline::before { content: ''; position: absolute; left: 0.85rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent3), var(--purple)); opacity: 0.2; }
+  .timeline-item { position: relative; margin-bottom: 1rem; background: white; border: 1px solid var(--border); padding: 1.2rem 1.5rem; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; box-shadow: var(--shadow); }
+  .timeline-item:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); }
+  .timeline-item.expanded { border-color: var(--accent); border-left: 4px solid var(--accent); }
+  .timeline-dot { position: absolute; left: -2.35rem; top: 1.4rem; width: 14px; height: 14px; border-radius: 50%; background: white; border: 3px solid var(--accent); }
+  .timeline-num { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.12em; margin-bottom: 0.25rem; }
+  .timeline-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .timeline-title { font-weight: 600; color: var(--text-bright); font-size: 0.95rem; }
+  .timeline-group { font-size: 0.7rem; padding: 0.2rem 0.6rem; border: 1px solid; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+  .group-plan { color: #7d6608; border-color: #f1c40f; background: #fef9e7; }
+  .group-ops { color: #1a4e75; border-color: #aed6f1; background: #eaf4fc; }
+  .group-logistics { color: #1e6b3e; border-color: #a9dfbf; background: #eafaf1; }
+  .group-finance { color: #5b2c6f; border-color: #d2b4de; background: #f5eef8; }
+  .group-chief { color: #78281f; border-color: #f1948a; background: #fdedec; }
+  .timeline-body { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text); line-height: 1.8; }
+  .timeline-body.show { display: block; animation: fadeIn 0.2s ease; }
+  .timeline-body ul { list-style: none; padding: 0; }
+  .timeline-body ul li { padding: 0.25rem 0 0.25rem 1.2rem; position: relative; }
+  .timeline-body ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.42rem; }
+  .chevron { transition: transform 0.2s; color: var(--text-dim); font-size: 0.8rem; }
+  .expanded .chevron { transform: rotate(180deg); }
+
+  .scenario-btns { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .scenario-btn { padding: 0.6rem 1.4rem; border: 1.5px solid var(--border); background: white; color: var(--text-dim); font-family: 'Noto Sans TC', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 500; box-shadow: var(--shadow); }
+  .scenario-btn.active-small { border-color: var(--accent2); color: var(--accent2); background: #fef5e7; }
+  .scenario-btn.active-large { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .scenario-panel { display: none; }
+  .scenario-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  .scenario-info { border-left: 4px solid var(--accent2); background: #fef5e7; padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; font-size: 0.875rem; line-height: 1.8; }
+  .scenario-info.large-style { border-left-color: var(--accent); background: var(--accent-light); }
+
+  .steps-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: white; box-shadow: var(--shadow); }
+  .steps-table th { background: var(--surface2); border: 1px solid var(--border); padding: 0.75rem 1rem; text-align: left; color: var(--text-dim); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; }
+  .steps-table td { border: 1px solid var(--border); padding: 0.75rem 1rem; vertical-align: top; line-height: 1.6; }
+  .steps-table tr:nth-child(even) td { background: #fafaf8; }
+  .steps-table tr:hover td { background: #f0f7ff; }
+  .phase-badge { display: inline-block; padding: 0.15rem 0.55rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+  .phase-badge.p1 { background: #fdedec; color: #922b21; border: 1px solid #f1948a; }
+  .phase-badge.p2 { background: #eaf4fc; color: #1a4e75; border: 1px solid #aed6f1; }
+  .phase-badge.p3 { background: #f5eef8; color: #5b2c6f; border: 1px solid #d2b4de; }
+
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .calc-panel { background: white; border: 1px solid var(--border); padding: 1.8rem; box-shadow: var(--shadow); }
+  .calc-title { font-family: 'Noto Serif TC', serif; font-size: 1rem; color: var(--text-bright); font-weight: 700; margin-bottom: 1.4rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--border); }
+  .calc-field { margin-bottom: 1.1rem; }
+  .calc-field label { display: block; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.4rem; font-weight: 500; }
+  .calc-field input, .calc-field select { width: 100%; background: var(--bg); border: 1.5px solid var(--border); color: var(--text-bright); padding: 0.6rem 0.8rem; font-family: 'Noto Sans TC', sans-serif; font-size: 0.875rem; outline: none; transition: border-color 0.2s; }
+  .calc-field input:focus, .calc-field select:focus { border-color: var(--accent3); }
+  .calc-result { background: var(--bg); border: 1px solid var(--border); padding: 1.2rem; margin-top: 1rem; }
+  .calc-result-title { font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 0.8rem; font-weight: 600; }
+  .calc-result-row { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+  .calc-result-row:last-child { border-bottom: none; }
+  .calc-result-label { color: var(--text-dim); }
+  .calc-result-val { font-family: 'Share Tech Mono', monospace; color: var(--accent); font-size: 1rem; font-weight: 700; }
+  .calc-total-box { margin-top: 1rem; background: var(--accent); color: white; padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+  .calc-total-label { font-size: 0.85rem; font-weight: 500; }
+  .calc-total { font-family: 'Share Tech Mono', monospace; font-size: 2rem; font-weight: 700; }
+
+  .glossary-list { border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .glossary-item { background: white; padding: 1.2rem 1.5rem; display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; align-items: start; border-bottom: 1px solid var(--border); }
+  .glossary-item:last-child { border-bottom: none; }
+  .glossary-item:nth-child(even) { background: #fafaf8; }
+  .glossary-term { font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--accent2); font-size: 0.9rem; }
+  .glossary-def { font-size: 0.875rem; color: var(--text); line-height: 1.75; }
+
+  .quiz-area { background: white; border: 1px solid var(--border); padding: 2.5rem; box-shadow: var(--shadow); }
+  .quiz-progress-bar { height: 6px; background: var(--border); margin-bottom: 2rem; border-radius: 3px; overflow: hidden; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.4s ease; border-radius: 3px; }
+  .quiz-q-num { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.5rem; font-weight: 600; }
+  .quiz-question { font-family: 'Noto Serif TC', serif; font-size: 1.05rem; color: var(--text-bright); margin-bottom: 1.5rem; line-height: 1.7; font-weight: 700; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .quiz-option { padding: 0.85rem 1.2rem; background: var(--bg); border: 1.5px solid var(--border); color: var(--text); text-align: left; cursor: pointer; font-family: 'Noto Sans TC', sans-serif; font-size: 0.875rem; transition: all 0.15s; display: flex; align-items: center; gap: 0.75rem; font-weight: 400; }
+  .quiz-option:hover:not(:disabled) { border-color: var(--accent3); background: var(--accent3-light); color: var(--text-bright); }
+  .quiz-option.correct { border-color: var(--green); background: var(--green-light); color: #1e5631; font-weight: 500; }
+  .quiz-option.wrong { border-color: var(--red); background: var(--red-light); color: #7b241c; }
+  .quiz-option-letter { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; width: 22px; height: 22px; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 50%; opacity: 0.7; font-weight: 700; }
+  .quiz-feedback { padding: 1rem 1.2rem; font-size: 0.85rem; border-left: 4px solid; margin-bottom: 1rem; display: none; line-height: 1.7; }
+  .quiz-feedback.show { display: block; animation: fadeIn 0.2s ease; }
+  .quiz-feedback.correct { border-color: var(--green); background: var(--green-light); color: #1e5631; }
+  .quiz-feedback.wrong { border-color: var(--red); background: var(--red-light); color: #6e2417; }
+  .quiz-controls { display: flex; justify-content: space-between; align-items: center; }
+  .quiz-score { font-size: 0.82rem; color: var(--text-dim); font-weight: 500; }
+  .quiz-result { text-align: center; padding: 2rem; display: none; }
+  .quiz-result.show { display: block; animation: fadeIn 0.4s ease; }
+  .quiz-result-score { font-family: 'Noto Serif TC', serif; font-size: 4.5rem; font-weight: 900; color: var(--accent); display: block; margin-bottom: 0.5rem; line-height: 1; }
+  .quiz-result-label { font-family: 'Noto Serif TC', serif; font-size: 1.3rem; color: var(--text-bright); font-weight: 700; margin-bottom: 0.75rem; }
+  .quiz-result-msg { color: var(--text-dim); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.7; }
+
+  .full-divider { border: none; border-top: 1px solid var(--border); max-width: 100%; margin: 0; }
+
+  footer { border-top: 3px solid var(--accent); padding: 2rem; text-align: center; font-size: 0.78rem; color: var(--text-dim); background: white; }
+
+  @media (max-width: 700px) {
+    .hero-stats { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .glossary-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    nav .nav-links { display: none; }
+    .groups-grid, .overview-grid { grid-template-columns: 1fr; }
+    .steps-table { font-size: 0.75rem; }
+    .quiz-area { padding: 1.5rem; }
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🏛 防災協作中心 <span>· 災時操作手冊</span></div>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">運作原則</a></li>
+    <li><a onclick="document.getElementById('groups').scrollIntoView({behavior:'smooth'})">功能分組</a></li>
+    <li><a onclick="document.getElementById('phases').scrollIntoView({behavior:'smooth'})">操作流程</a></li>
+    <li><a onclick="document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">情境想定</a></li>
+    <li><a onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">人力試算</a></li>
+    <li><a onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">學習測驗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge">📋 互動學習版 · 災時操作手冊</div>
+  <h1>防災協作中心<br><em>災時操作系統</em></h1>
+  <p class="hero-sub">基於 ICS 事故現場救災指揮體系，整合疏散撤離、避難收容、物資發放三大任務之完整操作指南</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">功能分組</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">運作階段</span></div>
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">天最長持續作業</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">主要協作工作</span></div>
+  </div>
+  <div class="hero-cta">
+    <button class="btn btn-primary" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">開始學習 →</button>
+    <button class="btn btn-outline" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">直接測驗</button>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-header">
+    <span class="section-tag">§ 壹</span>
+    <h2 class="section-title">運作原則與啟動時機</h2>
+  </div>
+  <div class="overview-grid">
+    <div class="overview-card red">
+      <div class="card-icon">🎯</div>
+      <div class="card-name">籌組目的</div>
+      <div class="card-body">補足各鄉(鎮、市、區)公所於<strong>大規模及複合型災害</strong>情境下之人力缺口，透過協作中心統籌人力、物力等資源。</div>
+    </div>
+    <div class="overview-card blue">
+      <div class="card-icon">📋</div>
+      <div class="card-name">三大主要協作工作</div>
+      <div class="card-body">
+        <div style="padding:0.2rem 0;">① 民眾疏散撤離</div>
+        <div style="padding:0.2rem 0;">② 避難收容處所開設及營運</div>
+        <div style="padding:0.2rem 0;">③ 物資發放</div>
+      </div>
+    </div>
+    <div class="overview-card crimson">
+      <div class="card-icon">🚫</div>
+      <div class="card-name">絕對禁止事項</div>
+      <div class="card-body">協作內容<strong style="color:var(--accent);">決不可涉及</strong>搜索、搜救等高度專業之災害現場作業任務。</div>
+    </div>
+    <div class="overview-card orange">
+      <div class="card-icon">⚡</div>
+      <div class="card-name">啟動機制</div>
+      <div class="card-body">當災害發生，根據衝擊規模與影響範圍，認為有必要時，由<strong>地區應變中心</strong>啟動協作中心之災時任務機制。</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- GROUPS -->
+<section id="groups">
+  <div class="section-header">
+    <span class="section-tag">§ 貳</span>
+    <h2 class="section-title">協作中心功能分組</h2>
+  </div>
+  <div class="groups-grid">
+    <div class="group-card plan">
+      <div class="group-card-icon">📊</div>
+      <div class="group-card-name">規劃協調組</div>
+      <div class="group-card-personnel">組長 1 人 ＋ 組員 4 人 ／ 每梯次 5 人</div>
+      <div class="group-card-tasks">彙整各分組回報・配合地區應變中心工作會報・統籌人力調度・管理志工/外部支援人力登記評估・完整運作紀錄</div>
+    </div>
+    <div class="group-card ops">
+      <div class="group-card-icon">🚶</div>
+      <div class="group-card-name">作業組</div>
+      <div class="group-card-personnel">組長 1 人 ＋ 組員 3 人（加各小組人力）</div>
+      <div class="group-card-tasks">
+        <div style="margin-bottom:0.3rem;"><strong>疏散撤離小組</strong>：2 人 1 組</div>
+        <div style="margin-bottom:0.3rem;"><strong>避難收容小組</strong>：依處所數規劃人力</div>
+        <div><strong>物資發放小組</strong>：3 人 1 組</div>
+      </div>
+    </div>
+    <div class="group-card logistics">
+      <div class="group-card-icon">🍱</div>
+      <div class="group-card-name">後勤支援組</div>
+      <div class="group-card-personnel">組長 1 人 ＋ 組員 2 人 ／ 每梯次 3 人</div>
+      <div class="group-card-tasks">負責協作中心人員膳食・物資傳遞等後勤事宜・定時回報規劃協調組</div>
+    </div>
+    <div class="group-card finance">
+      <div class="group-card-icon">💼</div>
+      <div class="group-card-name">財務行政組</div>
+      <div class="group-card-personnel">組長 1 人 ＋ 組員 1 人 ／ 每梯次 2 人（視需求啟動）</div>
+      <div class="group-card-tasks">財務需求項目造冊・經費來源記錄・支出情形彙整・單據管理</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- PHASES -->
+<section id="phases">
+  <div class="section-header">
+    <span class="section-tag">§ 參</span>
+    <h2 class="section-title">協作中心操作流程</h2>
+  </div>
+  <div class="phase-tabs">
+    <button class="phase-tab active" data-phase="1" onclick="switchPhase(1)">🟠 啟動期（機制啟動－12 小時）</button>
+    <button class="phase-tab" data-phase="2" onclick="switchPhase(2)">🔵 持續作業期（12 小時－7 天）</button>
+    <button class="phase-tab" data-phase="3" onclick="switchPhase(3)">🟣 縮編或撤除期（7 天－結束）</button>
+  </div>
+
+  <div class="phase-content active" id="phase-1">
+    <div class="timeline">
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot"></div>
+        <div class="timeline-num">STEP 01</div>
+        <div class="timeline-header">
+          <div class="timeline-title">啟動協作中心災時運作機制</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-chief">主任/副主任</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>收到地區應變中心指示後，立即啟動協作中心災時運作機制</li>
+          <li>確認須協作之工作項目及啟動之功能分組組別</li>
+          <li>通知功能分組組長進行召回第 1 梯次運作人員</li>
+          <li>各分組組長就人員召回及報到情形<strong>定時回報規劃協調組</strong></li>
+          <li>報到人力不足時，先由組長通知後續梯次遞補；仍不足則回報規劃協調組請求支援</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--gold);"></div>
+        <div class="timeline-num">STEP 02</div>
+        <div class="timeline-header">
+          <div class="timeline-title">規劃協調組啟動準備</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-plan">規劃協調組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>第 1 梯次人員（5 名）於時限內進駐公所協作中心區域</li>
+          <li>定時依各功能分組回報，掌握出勤人力及協助工作情形</li>
+          <li>統一協調人力不足情形或向地區應變中心請求支援</li>
+          <li>配合地區應變中心工作會議，報告協作中心運作情形</li>
+          <li>負責記錄啟動期完整運作情形</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--accent3);"></div>
+        <div class="timeline-num">STEP 03</div>
+        <div class="timeline-header">
+          <div class="timeline-title">作業組各小組展開作業</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-ops">作業組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li><strong>疏散撤離小組</strong>：原則 2 人 1 組，依實際需要協助轄內災區民眾疏散撤離</li>
+          <li><strong>避難收容小組</strong>：依地區應變中心指示之處所數，直接至各指定避難收容處所報到並協助開設及營運</li>
+          <li><strong>物資發放小組</strong>：原則 3 人 1 組，協助各類物資之發放與收受登記</li>
+          <li>各小組定時向作業組回報出勤人力及工作執行情形</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--green);"></div>
+        <div class="timeline-num">STEP 04</div>
+        <div class="timeline-header">
+          <div class="timeline-title">後勤支援組啟動</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-logistics">後勤支援組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>第 1 梯次人員（3 名）於時限內進駐作業地點</li>
+          <li>辦理協作中心成員膳食、物資傳遞等後勤事宜</li>
+          <li>定時彙整出勤人力及協助工作執行情形回報規劃協調組</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--purple);"></div>
+        <div class="timeline-num">STEP 05</div>
+        <div class="timeline-header">
+          <div class="timeline-title">財務行政組啟動（視需求）</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-finance">財務行政組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>第 1 梯次人員（2 名）於時限內進駐作業地點</li>
+          <li>就財務需求項目、經費來源、支出情形及單據進行造冊</li>
+          <li>定時回報規劃協調組</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-content" id="phase-2">
+    <div class="timeline">
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--gold);"></div>
+        <div class="timeline-num">STEP 01</div>
+        <div class="timeline-header">
+          <div class="timeline-title">掌握各功能分組持續運作</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-plan">規劃協調組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>彙整各功能分組定時回報之出勤人力及協助工作進度</li>
+          <li>如有人力不足，統一協調各組支援或向地區應變中心請求</li>
+          <li>協助對編組外志工/志願者評估背景與專長，辦理登記後納編至適切功能分組</li>
+          <li>配合地區應變中心工作會議，持續報告協作中心運作情形</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--accent3);"></div>
+        <div class="timeline-num">STEP 02</div>
+        <div class="timeline-header">
+          <div class="timeline-title">作業組各梯次輪替執行任務</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-ops">作業組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>各梯次運作人員依規劃協調組傳達指示，持續執行疏散撤離、避難收容、物資發放等任務</li>
+          <li>定時彙整各小組出勤人力及工作執行情形，回報規劃協調組</li>
+          <li>各小組需增援人力時先回報作業組調派，仍不足則回報規劃協調組</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--green);"></div>
+        <div class="timeline-num">STEP 03</div>
+        <div class="timeline-header">
+          <div class="timeline-title">後勤支援組持續運作</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-logistics">後勤支援組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>持續由各梯次運作人員辦理膳食、物資傳遞等後勤事宜</li>
+          <li>定時回報規劃協調組</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--purple);"></div>
+        <div class="timeline-num">STEP 04</div>
+        <div class="timeline-header">
+          <div class="timeline-title">財務行政組持續造冊</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-finance">財務行政組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>持續由各梯次人員就財務需求、支出情形及單據進行造冊</li>
+          <li>定時回報規劃協調組</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-content" id="phase-3">
+    <div class="timeline">
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--purple);"></div>
+        <div class="timeline-num">STEP 01</div>
+        <div class="timeline-header">
+          <div class="timeline-title">評估縮編或撤除</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-chief">主任/副主任</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li><strong>縮編</strong>：規劃協調組組長向各分組組長確認可維持基本運作之人數，主任/副主任向地區應變中心確認同意後縮編</li>
+          <li><strong>撤除</strong>：地區應變中心指示無須支援時，由規劃協調組報請主任/副主任宣布撤除</li>
+          <li>撤除前確認各種應勤裝備（通訊器材、個人防護裝備等）均已全部回歸定位</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--gold);"></div>
+        <div class="timeline-num">STEP 02</div>
+        <div class="timeline-header">
+          <div class="timeline-title">規劃協調組撤除準備</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-plan">規劃協調組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>通知各功能分組組長，轉知後續梯次運作人員無須再進駐</li>
+          <li>彙整並紀錄啟動期、持續作業期及縮編/撤除期之完整運作情形（含財務行政造冊資料）</li>
+          <li>配合地區應變中心最後一次工作會議，報告全部完整運作情形</li>
+          <li>確認各種應勤裝備均已全部回歸定位</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot" style="border-color:var(--accent3);"></div>
+        <div class="timeline-num">STEP 03</div>
+        <div class="timeline-header">
+          <div class="timeline-title">各功能分組裝備歸位確認</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-ops">各功能分組</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>作業組：確認各小組通訊器材、個人防護裝備等全部歸位</li>
+          <li>後勤支援組：確認簽到表、通訊器材、後勤裝備等全部歸位</li>
+          <li>財務行政組：確認簽到表、通訊器材等全部歸位</li>
+        </ul></div>
+      </div>
+      <div class="timeline-item" onclick="toggleStep(this)">
+        <div class="timeline-dot"></div>
+        <div class="timeline-num">STEP 04</div>
+        <div class="timeline-header">
+          <div class="timeline-title">正式宣布撤除</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;"><span class="timeline-group group-chief">主任/副主任</span><span class="chevron">▼</span></div>
+        </div>
+        <div class="timeline-body"><ul>
+          <li>向各功能分組組長確認所有應勤裝備均已全部回歸定位</li>
+          <li>正式宣布協作中心災時運作撤除</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- SCENARIOS -->
+<section id="scenarios">
+  <div class="section-header">
+    <span class="section-tag">§ 伍</span>
+    <h2 class="section-title">災時情境想定操作流程</h2>
+  </div>
+  <div class="scenario-btns">
+    <button class="scenario-btn active-small" id="btn-small" onclick="switchScenario('small')">🟠 小規模災害情境</button>
+    <button class="scenario-btn" id="btn-large" onclick="switchScenario('large')">🔴 大規模災害情境</button>
+  </div>
+
+  <div class="scenario-panel active" id="scenario-small">
+    <div class="scenario-info">
+      <strong>情境說明：</strong>地區應變中心指示須支援民眾疏散撤離，及開設 <strong>1 處避難收容處所（200 人以下）</strong>。持續作業期維持 1 處，收容民眾逐漸減少且無需支援疏散撤離，亦無物資發放及編組外人力需求。
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="steps-table">
+        <thead><tr><th style="width:36px;">序</th><th style="width:85px;">階段</th><th>工作項目</th><th style="width:130px;">主責組別</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="phase-badge p1">啟動期</span></td><td>啟動協作中心災時運作機制（規劃協調組、作業組【疏散+避難收容】、後勤支援組）</td><td>主任/副主任</td></tr>
+          <tr><td>2</td><td><span class="phase-badge p1">啟動期</span></td><td>編組人力召回及回報（各組第 1 梯次於時限內進駐，不足時通知後續梯次遞補）</td><td>各功能分組</td></tr>
+          <tr><td>3</td><td><span class="phase-badge p1">啟動期</span></td><td>協助民眾疏散撤離（第 1 梯次 8 名，2 人 1 組，進駐 4 個分區）</td><td>作業組-疏散撤離小組</td></tr>
+          <tr><td>4</td><td><span class="phase-badge p1">啟動期</span></td><td>協助 1 處避難收容處所開設及營運（第 1 梯次避難收容小組 A，12 名，1 小時內進駐）</td><td>作業組-避難收容小組A</td></tr>
+          <tr><td>5</td><td><span class="phase-badge p1">啟動期</span></td><td>後勤整備作業（第 1 梯次 2 名，辦理膳食及物資傳遞）</td><td>後勤支援組</td></tr>
+          <tr><td>6</td><td><span class="phase-badge p1">啟動期</span></td><td>確認協作中心運作量能（規劃協調組第 1 梯次 5 名進駐）</td><td>規劃協調組</td></tr>
+          <tr><td>7</td><td><span class="phase-badge p2">持續作業</span></td><td>1 處避難收容處所持續營運（第 2 以後梯次，12 名）</td><td>作業組-避難收容小組A</td></tr>
+          <tr><td>8</td><td><span class="phase-badge p2">持續作業</span></td><td>持續後勤支援作業（第 2 以後梯次，2 名）</td><td>後勤支援組</td></tr>
+          <tr><td>9</td><td><span class="phase-badge p2">持續作業</span></td><td>持續掌控協作中心運作量能（第 2 以後梯次，5 名）</td><td>規劃協調組</td></tr>
+          <tr><td>10</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>避難收容處所撤除準備（通知後續梯次無須進駐，確認裝備歸位）</td><td>作業組</td></tr>
+          <tr><td>11</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>後勤支援作業撤除準備</td><td>後勤支援組</td></tr>
+          <tr><td>12</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>協作中心撤除準備（彙整完整運作情形，配合最後一次工作會議）</td><td>規劃協調組</td></tr>
+          <tr><td>13</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>協作中心災時運作宣布正式撤除</td><td>主任/副主任</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="scenario-panel" id="scenario-large">
+    <div class="scenario-info large-style">
+      <strong>情境說明：</strong>地區應變中心指示須協助疏散撤離及開設 <strong>1 處避難收容處所（500 人以下）</strong>。持續作業期增設為 <strong>2 處（再增 200 人以下）</strong>，毋需疏散撤離，有物資發放任務及編組外人力請求需求。
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="steps-table">
+        <thead><tr><th style="width:36px;">序</th><th style="width:85px;">階段</th><th>工作項目</th><th style="width:130px;">主責組別</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="phase-badge p1">啟動期</span></td><td>啟動（規劃協調組、作業組【疏散+避難收容】、後勤支援組、財務行政組全數啟動）</td><td>主任/副主任</td></tr>
+          <tr><td>2</td><td><span class="phase-badge p1">啟動期</span></td><td>編組人力召回及回報</td><td>各功能分組</td></tr>
+          <tr><td>3</td><td><span class="phase-badge p1">啟動期</span></td><td>協助民眾疏散撤離（第 1 梯次 14 名，2 人 1 組，進駐 7 個分區）</td><td>作業組-疏散撤離小組</td></tr>
+          <tr><td>4</td><td><span class="phase-badge p1">啟動期</span></td><td>協助 1 處避難收容處所開設及營運（第 1 梯次避難收容小組 A，35 名，500 人以下）</td><td>作業組-避難收容小組A</td></tr>
+          <tr><td>5</td><td><span class="phase-badge p1">啟動期</span></td><td>後勤整備作業（第 1 梯次 3 名）</td><td>後勤支援組</td></tr>
+          <tr><td>6</td><td><span class="phase-badge p1">啟動期</span></td><td>財務行政整備作業（第 1 梯次 2 名）</td><td>財務行政組</td></tr>
+          <tr><td>7</td><td><span class="phase-badge p1">啟動期</span></td><td>確認協作中心運作量能（規劃協調組 5 名）</td><td>規劃協調組</td></tr>
+          <tr><td>8</td><td><span class="phase-badge p2">持續作業</span></td><td>持續 A 處所（35 名）及新開設 B 處所（12 名）避難收容作業</td><td>作業組-避難收容小組A/B</td></tr>
+          <tr><td>9</td><td><span class="phase-badge p2">持續作業</span></td><td>作業組人力不足，通報規劃協調組請求支援 10 名</td><td>作業組</td></tr>
+          <tr><td>10</td><td><span class="phase-badge p2">持續作業</span></td><td>協助物資發放作業（第 1 梯次 15 名，3 人 1 組，進駐 5 個地點）</td><td>作業組-物資發放小組</td></tr>
+          <tr><td>11</td><td><span class="phase-badge p2">持續作業</span></td><td>持續後勤支援作業（3 名）</td><td>後勤支援組</td></tr>
+          <tr><td>12</td><td><span class="phase-badge p2">持續作業</span></td><td>持續財務行政作業（2 名）</td><td>財務行政組</td></tr>
+          <tr><td>13</td><td><span class="phase-badge p2">持續作業</span></td><td>持續掌控運作量能及請求人力支援（規劃協調組向地區應變中心請求 10 名外部支援）</td><td>規劃協調組</td></tr>
+          <tr><td>14</td><td><span class="phase-badge p2">持續作業</span></td><td>外部人力集結評估登記分配（10 名外部支援人力評估後交作業組分配）</td><td>規劃協調組</td></tr>
+          <tr><td>15</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>2 處避難收容及 5 個物資發放地點撤除準備</td><td>作業組</td></tr>
+          <tr><td>16</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>後勤支援作業撤除準備</td><td>後勤支援組</td></tr>
+          <tr><td>17</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>財務行政作業撤除準備</td><td>財務行政組</td></tr>
+          <tr><td>18</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>協作中心撤除準備（彙整完整運作情形，含財務造冊資料）</td><td>規劃協調組</td></tr>
+          <tr><td>19</td><td><span class="phase-badge p3">縮編/撤除</span></td><td>協作中心災時運作宣布正式撤除</td><td>主任/副主任</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="section-header">
+    <span class="section-tag">§ 人力試算</span>
+    <h2 class="section-title">每梯次人力需求試算工具</h2>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <div class="calc-title">⚙ 輸入作業參數</div>
+      <div class="calc-field"><label>需進行疏散撤離之分區數</label><input type="number" id="evacZones" value="4" min="0" max="30" oninput="calcPersonnel()"></div>
+      <div class="calc-field"><label>避難收容處所 A 人力規模</label>
+        <select id="shelterA" onchange="calcPersonnel()">
+          <option value="0">不開設</option>
+          <option value="9">≤200 人（需 9 人）</option>
+          <option value="29" selected>201–500 人（需 29 人）</option>
+          <option value="58">＞500 人（需 58 人）</option>
+        </select>
+      </div>
+      <div class="calc-field"><label>避難收容處所 B 人力規模</label>
+        <select id="shelterB" onchange="calcPersonnel()">
+          <option value="0" selected>不開設</option>
+          <option value="9">≤200 人（需 9 人）</option>
+          <option value="29">201–500 人（需 29 人）</option>
+          <option value="58">＞500 人（需 58 人）</option>
+        </select>
+      </div>
+      <div class="calc-field"><label>需物資發放之處所數</label><input type="number" id="supplyPoints" value="0" min="0" max="20" oninput="calcPersonnel()"></div>
+      <div class="calc-field"><label>是否啟動財務行政組</label>
+        <select id="financeGroup" onchange="calcPersonnel()">
+          <option value="0">否（不啟動）</option>
+          <option value="2">是（需 2 人）</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-panel">
+      <div class="calc-title">📊 估算結果（每運作梯次）</div>
+      <div class="calc-result">
+        <div class="calc-result-title">人力明細</div>
+        <div class="calc-result-row"><span class="calc-result-label">規劃協調組（固定）</span><span class="calc-result-val">5</span></div>
+        <div class="calc-result-row"><span class="calc-result-label">後勤支援組（固定）</span><span class="calc-result-val">3</span></div>
+        <div class="calc-result-row"><span class="calc-result-label">作業組 組長＋組員（固定）</span><span class="calc-result-val">4</span></div>
+        <div class="calc-result-row"><span class="calc-result-label">疏散撤離小組</span><span class="calc-result-val" id="res-evac">8</span></div>
+        <div class="calc-result-row"><span class="calc-result-label">避難收容小組合計</span><span class="calc-result-val" id="res-shelter">29</span></div>
+        <div class="calc-result-row"><span class="calc-result-label">物資發放小組</span><span class="calc-result-val" id="res-supply">0</span></div>
+        <div class="calc-result-row"><span class="calc-result-label">財務行政組</span><span class="calc-result-val" id="res-finance">0</span></div>
+      </div>
+      <div class="calc-total-box">
+        <span class="calc-total-label">每梯次需求人力合計</span>
+        <span class="calc-total" id="res-total">49</span>
+      </div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.6rem;line-height:1.6;">※ 本試算為原則性估算，實際需依災害情境、人員專業能力及安全性進行調整。</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-header">
+    <span class="section-tag">§ 學習測驗</span>
+    <h2 class="section-title">知識理解測驗（共 10 題）</h2>
+  </div>
+  <div class="quiz-area">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress" style="width:0%"></div></div>
+    <div id="quiz-main">
+      <div class="quiz-q-num" id="quiz-qnum">題目 1 / 10</div>
+      <div class="quiz-question" id="quiz-q"></div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div class="quiz-controls">
+        <div class="quiz-score" id="quiz-score-display">得分：0 / 0</div>
+        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">下一題 →</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <span class="quiz-result-score" id="result-score-num"></span>
+      <div class="quiz-result-label" id="result-label"></div>
+      <div class="quiz-result-msg" id="result-msg"></div>
+      <button class="btn btn-primary" onclick="restartQuiz()">重新測驗</button>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="section-header">
+    <span class="section-tag">§ 名詞解釋</span>
+    <h2 class="section-title">重要名詞對照</h2>
+  </div>
+  <div class="glossary-list">
+    <div class="glossary-item"><div class="glossary-term">防災協作中心</div><div class="glossary-def">補足各鄉鎮市區公所於大規模及複合型災害下人力缺口之組織，協助地區應變中心執行疏散撤離、避難收容、物資發放等工作。</div></div>
+    <div class="glossary-item"><div class="glossary-term">ICS（事故現場救災指揮體系）</div><div class="glossary-def">美國 Incident Command System，協作中心功能分組架構之參考依據，強調標準化、模組化的指揮結構。</div></div>
+    <div class="glossary-item"><div class="glossary-term">地區應變中心</div><div class="glossary-def">各鄉（鎮、市、區）之災害應變中心，負責啟動協作中心、下達協作工作指示，並接受協作中心定期報告。</div></div>
+    <div class="glossary-item"><div class="glossary-term">運作梯次</div><div class="glossary-def">協作中心人員輪班制度，建議配合地區應變中心輪值梯次規劃，確保長時間持續作業下之人力不中斷。</div></div>
+    <div class="glossary-item"><div class="glossary-term">策進作為</div><div class="glossary-def">依據任務及財務行政紀錄，檢討協作中心運作機制並提出改善建議，回饋至平時演訓，持續強化整備量能。</div></div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:'Noto Serif TC',serif;font-weight:700;color:var(--accent);margin-bottom:0.4rem;font-size:0.9rem;">防災協作中心災時操作手冊 · 互動學習版</div>
+  <div>本頁面為學習輔助工具，實際運作請以正式手冊為準 ・ 可直接部署於 GitHub Pages</div>
+</footer>
+
+<script>
+function switchPhase(n) {
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.phase-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.phase-tab[data-phase="${n}"]`).classList.add('active');
+  document.getElementById(`phase-${n}`).classList.add('active');
+}
+
+function toggleStep(el) {
+  const body = el.querySelector('.timeline-body');
+  const isOpen = body.classList.contains('show');
+  document.querySelectorAll('.timeline-body').forEach(b => b.classList.remove('show'));
+  document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('expanded'));
+  if (!isOpen) { body.classList.add('show'); el.classList.add('expanded'); }
+}
+
+function switchScenario(type) {
+  document.querySelectorAll('.scenario-btn').forEach(b => { b.classList.remove('active-small'); b.classList.remove('active-large'); });
+  document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`btn-${type}`).classList.add(`active-${type}`);
+  document.getElementById(`scenario-${type}`).classList.add('active');
+}
+
+function calcPersonnel() {
+  const evac = parseInt(document.getElementById('evacZones').value) || 0;
+  const sA = parseInt(document.getElementById('shelterA').value) || 0;
+  const sB = parseInt(document.getElementById('shelterB').value) || 0;
+  const supply = parseInt(document.getElementById('supplyPoints').value) || 0;
+  const finance = parseInt(document.getElementById('financeGroup').value) || 0;
+  const evacNum = evac * 2, shelterNum = sA + sB, supplyNum = supply * 3;
+  const total = 5 + 3 + 4 + evacNum + shelterNum + supplyNum + finance;
+  document.getElementById('res-evac').textContent = evacNum;
+  document.getElementById('res-shelter').textContent = shelterNum;
+  document.getElementById('res-supply').textContent = supplyNum;
+  document.getElementById('res-finance').textContent = finance;
+  document.getElementById('res-total').textContent = total;
+}
+calcPersonnel();
+
+const questions = [
+  { q: '防災協作中心（協作中心）的主要籌組目的為何？', opts: ['直接執行搜索救援任務', '補足各公所於大規模及複合型災害情境下之人力缺口', '取代地區應變中心的功能', '管理縣市災害應變中心的財務'], ans: 1, explain: '協作中心旨在補足各鄉(鎮、市、區)公所在大規模及複合型災害情境下的人力缺口，並協助地區應變中心執行疏散撤離、避難收容、物資發放等工作。' },
+  { q: '協作中心的功能分組架構係參考哪一套體系？', opts: ['聯合國災害管理框架（UNDRR）', '日本防災行動計畫', '美國事故現場救災指揮體系（ICS）', '歐盟民防機制（UCPM）'], ans: 2, explain: '協作中心功能分組係參考美國事故現場救災指揮體系（ICS, Incident Command System）架構。' },
+  { q: '下列何項工作是協作中心「絕對不可涉及」的？', opts: ['物資發放', '避難收容處所開設', '搜索、搜救等災害現場作業', '外部人力評估登記'], ans: 2, explain: '手冊明確規定，協作內容決不可涉及搜索、搜救等高度專業之災害現場作業任務。' },
+  { q: '協作中心的災時啟動，由哪個單位下達指示？', opts: ['協作中心主任', '縣（市）災害應變中心', '地區應變中心', '財務行政組'], ans: 2, explain: '當災害發生，根據災害衝擊規模與影響範圍，認為有必要時，由「地區應變中心」啟動協作中心之災時任務機制。' },
+  { q: '物資發放小組的基本編組原則為何？', opts: ['1 人 1 組', '2 人 1 組', '3 人 1 組', '5 人 1 組'], ans: 2, explain: '物資發放小組原則以 3 人為 1 組，配合政府部門相關人員協助各類物資之發放與收受登記事宜。' },
+  { q: '持續作業期大約是協作中心啟動後的哪個時間段？', opts: ['機制啟動至 6 小時', '12 小時至 7 日', '7 日至 14 日', '24 小時內'], ans: 1, explain: '持續作業期為協作中心啟動後約 12 小時至 7 日期間，主要任務包括管控協作工作持續運作、人力資源調度等。' },
+  { q: '避難收容處所收容人數超過 500 人時，整體人力建議增加多少倍以上？', opts: ['0.5 倍', '1 倍', '2 倍', '3 倍'], ans: 2, explain: '根據手冊，收容超過 500 人時，整體人力建議增加 2 倍以上。' },
+  { q: '規劃協調組在各功能分組中扮演什麼核心角色？', opts: ['直接執行物資發放工作', '負責膳食及物資傳遞後勤事宜', '彙整各分組回報、統籌人力調度並完整紀錄運作', '管理財務單據造冊'], ans: 2, explain: '規劃協調組負責定時彙整各功能分組回報、掌握運作量能、統籌協調人力支援、配合地區應變中心工作會報，並負責完整運作紀錄。' },
+  { q: '協作中心宣布撤除前，主任/副主任需向各功能分組組長確認什麼事項？', opts: ['確認財務帳目平衡', '確認各種應勤裝備均已全部回歸定位', '確認媒體已完成採訪', '確認下一次演訓日期'], ans: 1, explain: '協作中心主任/副主任宣布撤除前，應向各功能分組組長確認各種應勤裝備（如通訊器材、個人防護裝備等）均已全部回歸定位。' },
+  { q: '大規模災害情境中，若作業組人力不足時，應如何處理？', opts: ['直接停止避難收容所的服務', '由後勤支援組直接補充', '回報規劃協調組，由其向地區應變中心或縣市應變中心請求外部人力支援', '財務行政組兼任作業組任務'], ans: 2, explain: '當作業組人力不足時，應通報規劃協調組請求支援，再由規劃協調組直接向地區應變中心請求人力支援，由地區應變中心依災害應變體系調度或逕向縣（市）災害應變中心請求外部人力。' }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('quiz-qnum').textContent = `題目 ${currentQ + 1} / ${questions.length}`;
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-progress').style.width = `${(currentQ / questions.length) * 100}%`;
+  const optsEl = document.getElementById('quiz-opts');
+  optsEl.innerHTML = '';
+  ['A','B','C','D'].forEach((letter, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="quiz-option-letter">${letter}</span>${q.opts[i]}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    optsEl.appendChild(btn);
+  });
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-next-btn').style.display = 'none';
+  document.getElementById('quiz-score-display').textContent = `得分：${score} / ${currentQ}`;
+  answered = false;
+}
+
+function selectAnswer(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  document.querySelectorAll('.quiz-option').forEach(o => o.disabled = true);
+  const fb = document.getElementById('quiz-feedback');
+  if (i === q.ans) { score++; btn.classList.add('correct'); fb.textContent = `✓ 正確！${q.explain}`; fb.className = 'quiz-feedback correct show'; }
+  else { btn.classList.add('wrong'); document.querySelectorAll('.quiz-option')[q.ans].classList.add('correct'); fb.textContent = `✗ 答錯了。${q.explain}`; fb.className = 'quiz-feedback wrong show'; }
+  document.getElementById('quiz-score-display').textContent = `得分：${score} / ${currentQ + 1}`;
+  document.getElementById('quiz-next-btn').textContent = currentQ < questions.length - 1 ? '下一題 →' : '查看成績 →';
+  document.getElementById('quiz-next-btn').style.display = 'inline-block';
+}
+
+function nextQuestion() { currentQ++; if (currentQ >= questions.length) showResult(); else renderQuestion(); }
+
+function showResult() {
+  document.getElementById('quiz-main').style.display = 'none';
+  document.getElementById('quiz-progress').style.width = '100%';
+  document.getElementById('quiz-result').classList.add('show');
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById('result-score-num').textContent = `${score} / ${questions.length}`;
+  let label, msg;
+  if (pct >= 90) { label = '優秀！完全掌握操作手冊 🎯'; msg = '您對防災協作中心的運作已有深入理解，可擔任訓練指導者。'; }
+  else if (pct >= 70) { label = '良好！基本概念清楚 ✓'; msg = '建議再複習答錯的章節，特別是功能分組任務分工的細節。'; }
+  else if (pct >= 50) { label = '尚可，需要再加強 📖'; msg = '建議仔細閱讀操作流程各階段說明，特別是啟動期及撤除期的步驟。'; }
+  else { label = '需要重新學習 🔄'; msg = '建議從頭閱讀本手冊的運作原則與各功能分組任務說明。'; }
+  document.getElementById('result-label').textContent = label;
+  document.getElementById('result-msg').textContent = msg;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-progress').style.width = '0%';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
